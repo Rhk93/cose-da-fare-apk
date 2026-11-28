@@ -30,7 +30,13 @@ jobs:
 
       - name: Compila
         working-directory: progetto
-        run: gradle assembleRelease --no-daemon
+        run: |
+          for i in 1 2 3; do
+            gradle assembleRelease --no-daemon && exit 0
+            echo "Tentativo $i fallito, riprovo tra 60 secondi..."
+            sleep 60
+          done
+          exit 1
 
       - name: Rinomina APK
         run: cp progetto/app/build/outputs/apk/release/app-release.apk CoseDaFare.apk
